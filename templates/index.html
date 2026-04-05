@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Climate Prediction</title>
+
+    <style>
+    body {
+        font-family: Arial;
+        text-align: center;
+
+        background-image: url("https://images.unsplash.com/photo-1472214103451-9374bd1c798e");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        height: 100vh;
+        margin: 0;
+    }
+
+    h1 {
+        color: white;
+        margin-top: 40px;
+        text-shadow: 2px 2px 5px black;
+    }
+
+    form {
+        margin-top: 30px;
+    }
+
+    input {
+        padding: 10px;
+        margin: 8px;
+        width: 250px;
+        border-radius: 8px;
+        border: none;
+    }
+
+    input[type="submit"] {
+        background-color: green;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .result {
+        margin-top: 30px;
+        font-size: 28px;
+        font-weight: bold;
+        color: white;
+        background: rgba(0, 0, 0, 0.6);
+        display: inline-block;
+        padding: 15px 30px;
+        border-radius: 12px;
+        box-shadow: 0px 0px 10px rgba(0,0,0,0.5);
+    }
+</style>
+
+</head>
+
+<body>
+
+    <h1>🌍 Climate Change Prediction System</h1>
+
+    <form action="/predict" method="post">
+        <input type="text" name="year" placeholder="Year"><br>
+        <input type="text" name="avg_temp" placeholder="Avg Temp"><br>
+        <input type="text" name="co2" placeholder="CO2 Emission"><br>
+        <input type="text" name="sea" placeholder="Sea Level"><br>
+        <input type="text" name="rainfall" placeholder="Rainfall"><br>
+        <input type="text" name="population" placeholder="Population"><br>
+        <input type="text" name="renewable" placeholder="Renewable"><br>
+        <input type="text" name="extreme" placeholder="Extreme Events"><br>
+
+        <input type="submit" value="Predict">
+    </form>
+
+    {% if prediction_text %}
+        <div class="result">
+            {{ prediction_text }}
+        </div>
+    {% endif %}
+
+</body>
+</html>
+
